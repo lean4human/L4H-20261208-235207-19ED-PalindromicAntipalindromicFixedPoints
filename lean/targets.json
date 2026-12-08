@@ -9,5 +9,36 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-235207-19ED-PalindromicAntipalindromicFixedPoints",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Which morphisms generate fixed points containing infinitely many palindromes and arbitrarily long antipalindromes, as the Thue–Morse morphism does?\n\nLet $\\varphi$ be a morphism of the free monoid on $\\{0,1\\}$. Its action on a one-sided infinite word $u=u_0u_1\\cdots$ is the concatenation $\\varphi(u_0)\\varphi(u_1)\\cdots$ when that concatenation is infinite. A finite word $w$ is a palindrome if $w=w^{\\mathrm{rev}}$, and an antipalindrome if $w=E(w^{\\mathrm{rev}})$, where $E$ exchanges $0$ and $1$ letter by letter.\n\nThe Lean formulation asks for an effective characterization. Is there a computable criterion on the pair of finite words $(\\varphi(0),\\varphi(1))$ that holds exactly when there is a fixed point $u=\\varphi(u)$ in which both palindromic and antipalindromic contiguous factors have unbounded length?",
+          "title": "Binary morphisms with fixed points containing arbitrarily long palindromes and antipalindromes (Ambrož et al., §7(v))",
+          "value": "A criterion on the two finite letter images would identify the morphisms that admit a single fixed point with both reflection symmetries at arbitrarily large lengths."
+        },
+        "zh": {
+          "statement": "哪些字态射能像 Thue–Morse 态射一样，产生既含无穷多个回文、又含任意长反回文的不动点？\n\n设 $\\varphi$ 是二元字母表 $\\{0,1\\}$ 上自由幺半群的态射。对单侧无限字 $u=u_0u_1\\cdots$，若拼接 $\\varphi(u_0)\\varphi(u_1)\\cdots$ 仍为无限字，就用它定义 $\\varphi(u)$。有限字 $w$ 若满足 $w=w^{\\mathrm{rev}}$，称为回文。若满足 $w=E(w^{\\mathrm{rev}})$，称为反回文，其中 $E$ 逐字母交换 $0$ 与 $1$。\n\nLean 目标采用有效刻画的表述。是否存在一个可计算的判据，仅以有限字对 $(\\varphi(0),\\varphi(1))$ 为输入，判据成立当且仅当存在不动点 $u=\\varphi(u)$，使得其中连续回文因子与连续反回文因子的长度各自无界？",
+          "title": "不动点含任意长回文与反回文的二元字态射（Ambrož 等，第 7 节第 v 项）",
+          "value": "这样的判据可直接由两种字母的有限像判断，态射是否拥有同一个不动点，而该不动点的回文因子与反回文因子各自有任意大的长度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Petr Ambrož",
+          "Ondřej Kadlec",
+          "Zuzana Masáková",
+          "Edita Pelantová"
+        ],
+        "locator": "§7(v), printed p. 15 of arXiv:1812.00711v2",
+        "path": "README.md",
+        "prior_credit": "Petr Ambrož, Zuzana Masáková and Edita Pelantová classify the primitive binary aperiodic cases in Theorems 34 and 36 together with Propositions 11, 13, 17 and 20 of their follow-up. Proposition 27 describes the tails of eventually periodic words with both kinds of factor. The Thue–Morse example is given in the original question, with credit in §6 to Blondin-Massé, Brlek, Garon and Labbé (2008).",
+        "revision": "5f01e40ac6ee72652e79d7d5f3ade0d2dea919f6",
+        "sha256": "65215bacae496d3f5eadbe05537672c1e33187222274bd5019eb56d960637545"
+      },
+      "state": "preparing",
+      "target_digest": "f18ffb655cdf877361141473e6707f5fc0af9b5586a05428aed9327f163eb676"
+    }
+  }
 }
