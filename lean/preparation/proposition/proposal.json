@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\varphi$ be a morphism of the free monoid on $\\{0,1\\}$.",
+      "id": "binary-morphism",
+      "lean_fragment": "abbrev PalAntipal.Morphism := List Bool × List Bool\n\ndef PalAntipal.apply (φ : PalAntipal.Morphism) (w : List Bool) : List Bool :=\n  w.flatMap fun b => if b then φ.2 else φ.1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its action on a one-sided infinite word $u=u_0u_1\\cdots$ is the concatenation $\\varphi(u_0)\\varphi(u_1)\\cdots$ when that concatenation is infinite.",
+      "id": "fixed-point",
+      "lean_fragment": "def PalAntipal.IsFixedPoint (φ : PalAntipal.Morphism) (u : Nat → Bool) : Prop :=\n  ∀ n : Nat, ∃ k : Nat,\n    n ≤ (PalAntipal.apply φ (PalAntipal.factor u 0 k)).length ∧\n      (PalAntipal.apply φ (PalAntipal.factor u 0 k)).take n =\n        PalAntipal.factor u 0 n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "palindromic and antipalindromic contiguous factors have unbounded length",
+      "id": "factor",
+      "lean_fragment": "def PalAntipal.IsFactor (w : List Bool) (u : Nat → Bool) : Prop :=\n  ∃ i : Nat, PalAntipal.factor u i w.length = w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Which morphisms generate fixed points containing infinitely many palindromes and arbitrarily long antipalindromes, as the Thue–Morse morphism does?",
+      "id": "two-factor-properties",
+      "lean_fragment": "def PalAntipal.HasFixedPoint (φ : PalAntipal.Morphism) : Prop :=\n  ∃ u : Nat → Bool,\n    PalAntipal.IsFixedPoint φ u ∧\n      (∀ n : Nat, ∃ w : List Bool,\n        n ≤ w.length ∧ PalAntipal.IsFactor w u ∧ w = w.reverse) ∧\n      (∀ n : Nat, ∃ w : List Bool,\n        n ≤ w.length ∧ PalAntipal.IsFactor w u ∧ w = w.reverse.map Bool.not)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean formulation asks for an effective characterization. Is there a computable criterion on the pair of finite words $(\\varphi(0),\\varphi(1))$ that holds exactly when there is a fixed point $u=\\varphi(u)$ in which both palindromic and antipalindromic contiguous factors have unbounded length?",
+      "id": "effective-criterion",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ classify : PalAntipal.Morphism → Bool,\n    Computable classify ∧\n      ∀ φ : PalAntipal.Morphism, classify φ = true ↔ PalAntipal.HasFixedPoint φ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5f01e40ac6ee72652e79d7d5f3ade0d2dea919f6",
+  "reading": {
+    "en": {
+      "contribution": "The formulation asks for a total computable Boolean criterion on the two finite letter images. A true result must be equivalent to existence of one infinite fixed point with both unboundedness properties.",
+      "credit": "Petr Ambrož, Ondřej Kadlec, Zuzana Masáková and Edita Pelantová posed the question in §7(v) of arXiv:1812.00711v2. §6 credits Blondin-Massé, Brlek, Garon and Labbé for antipalindromes in Thue–Morse. Ambrož, Masáková and Pelantová later gave structural results for the primitive aperiodic cases and described eventually periodic words with both properties in arXiv:1906.06174v1.",
+      "motivation": "The Thue–Morse word has palindromic and antipalindromic factors of arbitrarily large length. The question asks which binary morphisms admit a fixed point with both properties.",
+      "statement": "Which morphisms generate fixed points containing infinitely many palindromes and arbitrarily long antipalindromes, as the Thue–Morse morphism does?\n\nLet $\\varphi$ be a morphism of the free monoid on $\\{0,1\\}$. Its action on a one-sided infinite word $u=u_0u_1\\cdots$ is the concatenation $\\varphi(u_0)\\varphi(u_1)\\cdots$ when that concatenation is infinite. A finite word $w$ is a palindrome if $w=w^{\\mathrm{rev}}$, and an antipalindrome if $w=E(w^{\\mathrm{rev}})$, where $E$ exchanges $0$ and $1$ letter by letter.\n\nThe Lean formulation asks for an effective characterization. Is there a computable criterion on the pair of finite words $(\\varphi(0),\\varphi(1))$ that holds exactly when there is a fixed point $u=\\varphi(u)$ in which both palindromic and antipalindromic contiguous factors have unbounded length?",
+      "title": "Binary morphisms with fixed points containing arbitrarily long palindromes and antipalindromes (Ambrož et al., §7(v))"
+    },
+    "zh": {
+      "contribution": "题面将刻画具体化为关于两个有限字母像的全域可计算布尔判据。判据为真当且仅当存在一个无限不动点，其中两类因子的长度各自无界。",
+      "credit": "Petr Ambrož、Ondřej Kadlec、Zuzana Masáková 与 Edita Pelantová 在 arXiv:1812.00711v2 第 7 节第 v 项提出此问。第 6 节在讨论 Thue–Morse 字的反回文时引用 Blondin-Massé、Brlek、Garon 与 Labbé。Ambrož、Masáková 与 Pelantová 后续在 arXiv:1906.06174v1 给出本原非周期情形的结构结果，并描述了兼具两种性质的最终周期字。",
+      "motivation": "Thue–Morse 字含有任意长的回文与反回文因子。原题询问哪些二元态射拥有同时具备两种性质的不动点。",
+      "statement": "哪些字态射能像 Thue–Morse 态射一样，产生既含无穷多个回文、又含任意长反回文的不动点？\n\n设 $\\varphi$ 是二元字母表 $\\{0,1\\}$ 上自由幺半群的态射。对单侧无限字 $u=u_0u_1\\cdots$，若拼接 $\\varphi(u_0)\\varphi(u_1)\\cdots$ 仍为无限字，就用它定义 $\\varphi(u)$。有限字 $w$ 若满足 $w=w^{\\mathrm{rev}}$，称为回文。若满足 $w=E(w^{\\mathrm{rev}})$，称为反回文，其中 $E$ 逐字母交换 $0$ 与 $1$。\n\nLean 目标采用有效刻画的表述。是否存在一个可计算的判据，仅以有限字对 $(\\varphi(0),\\varphi(1))$ 为输入，判据成立当且仅当存在不动点 $u=\\varphi(u)$，使得其中连续回文因子与连续反回文因子的长度各自无界？",
+      "title": "不动点含任意长回文与反回文的二元字态射（Ambrož 等，第 7 节第 v 项）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-235207-19ED-PalindromicAntipalindromicFixedPoints",
+  "review_scope": {
+    "boundary_cases": "The empty factor occurs everywhere. The positive thresholds enforce arbitrarily long witnesses. The everywhere-erasing morphism fails the fixed-point length test at n = 1. The identity allows every binary infinite word.",
+    "correspondence": {
+      "conclusion": "A total computable classifier returns true precisely for morphisms admitting one fixed point with both kinds of factor at arbitrarily large lengths.",
+      "correspondence": "Finite images determine the morphism. The prefix comparisons characterize its infinite fixed points. Infinitely many distinct palindromes have unbounded lengths on a finite alphabet. Boolean negation after reversal gives the binary antipalindrome test. The final existential formalizes an effective reading of the source's open characterization question.",
+      "definitions": "Section 2 pp. 3–4 gives finite and one-sided infinite words, contiguous factors and fixed-point equality by concatenation. Section 6 p. 13 gives reversal combined with exchange on the binary alphabet. The Lean target directly defines the letter images, indexed factors and finite-prefix equations.",
+      "hypotheses": "Binary morphisms have arbitrary finite letter images. The fixed point must have an infinite concatenated image. The target uses the literal equality of §2 with no additional primitivity or aperiodicity hypothesis.",
+      "reviewer": "site-review-rDNyPqZ_FNDmfCW94P02jU4c1DUwRWkRgwEDBeWV1pQ",
+      "scope": "The question at §7(v) concerns the simultaneous presence of the two kinds of factor. Effectivity is explicit in the publication's formalization. The §6 prefix factorization costs and §7(i)–(iv) concern separate questions.",
+      "source_statement": "Petr Ambrož, Ondřej Kadlec, Zuzana Masáková and Edita Pelantová, Palindromic length of words and morphisms in class P, arXiv:1812.00711v2, §7(v), PDF and printed page 15. https://arxiv.org/html/1812.00711v2#S7.I1.i5.p1.1"
+    },
+    "dependencies": "The frozen target imports Mathlib.Computability.Partrec for total computability on encodable finite data. List operations, Bool.not and finite indexing express the other definitions. The frozen Lean file independently compiled with Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+    "domains": "The morphism domain is pairs of finite binary words. A witness is an element of Nat → Bool, with zero-based indices. Factor lengths are natural numbers.",
+    "nonvacuity": "The identity with the alternating infinite word gives both properties through odd palindromes and even antipalindromes. The source gives Thue–Morse as its example. The letter exchange cannot fix the first symbol of any one-sided word.",
+    "preparer": "site-publication-5f01e40ac6ee72652e79d7d5f3ade0d2dea919f6",
+    "reviewer": "site-review-rDNyPqZ_FNDmfCW94P02jU4c1DUwRWkRgwEDBeWV1pQ",
+    "source_sha256": "65215bacae496d3f5eadbe05537672c1e33187222274bd5019eb56d960637545",
+    "target_digest": "f18ffb655cdf877361141473e6707f5fc0af9b5586a05428aed9327f163eb676"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Petr Ambrož",
+      "Ondřej Kadlec",
+      "Zuzana Masáková",
+      "Edita Pelantová"
+    ],
+    "locator": "§7(v), printed p. 15 of arXiv:1812.00711v2",
+    "path": "README.md",
+    "prior_credit": "Petr Ambrož, Zuzana Masáková and Edita Pelantová classify the primitive binary aperiodic cases in Theorems 34 and 36 together with Propositions 11, 13, 17 and 20 of their follow-up. Proposition 27 describes the tails of eventually periodic words with both kinds of factor. The Thue–Morse example is given in the original question, with credit in §6 to Blondin-Massé, Brlek, Garon and Labbé (2008).",
+    "revision": "5f01e40ac6ee72652e79d7d5f3ade0d2dea919f6",
+    "sha256": "65215bacae496d3f5eadbe05537672c1e33187222274bd5019eb56d960637545"
+  },
+  "source_digest": "65215bacae496d3f5eadbe05537672c1e33187222274bd5019eb56d960637545",
+  "sources": {
+    "README.md": {
+      "sha256": "65215bacae496d3f5eadbe05537672c1e33187222274bd5019eb56d960637545"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Computability.Partrec\n\n/-- The images of 0 and 1 determine a morphism of the binary free monoid. -/\nabbrev PalAntipal.Morphism := List Bool × List Bool\n\ndef PalAntipal.apply (φ : PalAntipal.Morphism) (w : List Bool) : List Bool :=\n  w.flatMap fun b => if b then φ.2 else φ.1\n\n/-- The contiguous factor of length `n` starting at position `i`. -/\ndef PalAntipal.factor (u : Nat → Bool) (i n : Nat) : List Bool :=\n  List.ofFn fun j : Fin n => u (i + j.val)\n\n/-- The infinite concatenation of the letter images exists and equals `u`. -/\ndef PalAntipal.IsFixedPoint (φ : PalAntipal.Morphism) (u : Nat → Bool) : Prop :=\n  ∀ n : Nat, ∃ k : Nat,\n    n ≤ (PalAntipal.apply φ (PalAntipal.factor u 0 k)).length ∧\n      (PalAntipal.apply φ (PalAntipal.factor u 0 k)).take n =\n        PalAntipal.factor u 0 n\n\ndef PalAntipal.IsFactor (w : List Bool) (u : Nat → Bool) : Prop :=\n  ∃ i : Nat, PalAntipal.factor u i w.length = w\n\n/-- Both kinds of factor have unbounded length in one fixed point. -/\ndef PalAntipal.HasFixedPoint (φ : PalAntipal.Morphism) : Prop :=\n  ∃ u : Nat → Bool,\n    PalAntipal.IsFixedPoint φ u ∧\n      (∀ n : Nat, ∃ w : List Bool,\n        n ≤ w.length ∧ PalAntipal.IsFactor w u ∧ w = w.reverse) ∧\n      (∀ n : Nat, ∃ w : List Bool,\n        n ≤ w.length ∧ PalAntipal.IsFactor w u ∧ w = w.reverse.map Bool.not)\n\n/-- A computable criterion on the two finite letter images. -/\ndef wishpool_target_prop : Prop :=\n  ∃ classify : PalAntipal.Morphism → Bool,\n    Computable classify ∧\n      ∀ φ : PalAntipal.Morphism, classify φ = true ↔ PalAntipal.HasFixedPoint φ\n",
+    "state": "preparing",
+    "target_digest": "f18ffb655cdf877361141473e6707f5fc0af9b5586a05428aed9327f163eb676"
+  },
+  "target_id": "proposition"
+}
