@@ -24,6 +24,30 @@
           "value": "这样的判据可直接由两种字母的有限像判断，态射是否拥有同一个不动点，而该不动点的回文因子与反回文因子各自有任意大的长度。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty factor occurs everywhere. The positive thresholds enforce arbitrarily long witnesses. The everywhere-erasing morphism fails the fixed-point length test at n = 1. The identity allows every binary infinite word.",
+        "correspondence": {
+          "conclusion": "A total computable classifier returns true precisely for morphisms admitting one fixed point with both kinds of factor at arbitrarily large lengths.",
+          "correspondence": "Finite images determine the morphism. The prefix comparisons characterize its infinite fixed points. Infinitely many distinct palindromes have unbounded lengths on a finite alphabet. Boolean negation after reversal gives the binary antipalindrome test. The final existential formalizes an effective reading of the source's open characterization question.",
+          "definitions": "Section 2 pp. 3–4 gives finite and one-sided infinite words, contiguous factors and fixed-point equality by concatenation. Section 6 p. 13 gives reversal combined with exchange on the binary alphabet. The Lean target directly defines the letter images, indexed factors and finite-prefix equations.",
+          "hypotheses": "Binary morphisms have arbitrary finite letter images. The fixed point must have an infinite concatenated image. The target uses the literal equality of §2 with no additional primitivity or aperiodicity hypothesis.",
+          "reviewer": "site-review-rDNyPqZ_FNDmfCW94P02jU4c1DUwRWkRgwEDBeWV1pQ",
+          "scope": "The question at §7(v) concerns the simultaneous presence of the two kinds of factor. Effectivity is explicit in the publication's formalization. The §6 prefix factorization costs and §7(i)–(iv) concern separate questions.",
+          "source_statement": "Petr Ambrož, Ondřej Kadlec, Zuzana Masáková and Edita Pelantová, Palindromic length of words and morphisms in class P, arXiv:1812.00711v2, §7(v), PDF and printed page 15. https://arxiv.org/html/1812.00711v2#S7.I1.i5.p1.1"
+        },
+        "dependencies": "The frozen target imports Mathlib.Computability.Partrec for total computability on encodable finite data. List operations, Bool.not and finite indexing express the other definitions. The frozen Lean file independently compiled with Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+        "domains": "The morphism domain is pairs of finite binary words. A witness is an element of Nat → Bool, with zero-based indices. Factor lengths are natural numbers.",
+        "evidence": {
+          "audit_sha256": "862bd82a46a1e3d241cdfbab7a622a49ffec76ad3f44c6282f2fd8705cd5101c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "282b229d495d6ce68c062eed4a6234375065bc3d506314e07f0ea5151ec455cc"
+        },
+        "nonvacuity": "The identity with the alternating infinite word gives both properties through odd palindromes and even antipalindromes. The source gives Thue–Morse as its example. The letter exchange cannot fix the first symbol of any one-sided word.",
+        "preparer": "site-publication-5f01e40ac6ee72652e79d7d5f3ade0d2dea919f6",
+        "reviewer": "site-review-rDNyPqZ_FNDmfCW94P02jU4c1DUwRWkRgwEDBeWV1pQ",
+        "source_sha256": "65215bacae496d3f5eadbe05537672c1e33187222274bd5019eb56d960637545",
+        "target_digest": "f18ffb655cdf877361141473e6707f5fc0af9b5586a05428aed9327f163eb676"
+      },
       "source": {
         "authors": [
           "Petr Ambrož",
@@ -37,7 +61,7 @@
         "revision": "5f01e40ac6ee72652e79d7d5f3ade0d2dea919f6",
         "sha256": "65215bacae496d3f5eadbe05537672c1e33187222274bd5019eb56d960637545"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f18ffb655cdf877361141473e6707f5fc0af9b5586a05428aed9327f163eb676"
     }
   }
