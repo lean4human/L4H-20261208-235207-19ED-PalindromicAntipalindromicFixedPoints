@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty input maps to the empty list. The morphism may have one or two empty letter images.",
+      "clause": "binary-morphism",
+      "conclusion": "The letter-image pair represents the whole morphism by its values on generators.",
+      "definitions": "false and true encode the two letters. List.flatMap concatenates the corresponding images in input order.",
+      "dependencies": "Uses Bool, List, product and List.flatMap.",
+      "hypotheses": "The morphism is on the binary free monoid. Each image can be empty.",
+      "nonvacuity": "The identity, binary exchange and Thue–Morse are included as distinct pairs.",
+      "quantifiers": "Every pair of finite Bool lists describes one candidate morphism.",
+      "scope_and_credit": "Ambrož et al. §2 p. 4 defines the morphism, and §6 p. 13 fixes the two-letter exchange.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the empty prefix suffices. If the available image is finite, a larger n prevents a witness.",
+      "clause": "fixed-point",
+      "conclusion": "The morphism fixes u under concatenation of its letter images.",
+      "definitions": "Concatenated images of increasing input prefixes are nested. Their lengths are unbounded exactly when the concatenation is infinite. Agreement for every n means equality of the two infinite words.",
+      "dependencies": "Uses PalAntipal.apply, PalAntipal.factor, List.length and List.take.",
+      "hypotheses": "The witness u is a one-sided infinite binary word.",
+      "nonvacuity": "For the identity, k = n works for every u.",
+      "quantifiers": "For each prefix length n some finite input prefix of length k supplies at least n image symbols and the first n symbols agree with the corresponding prefix of u.",
+      "scope_and_credit": "Ambrož et al. §2 p. 4 gives equality as the definition. The publication explicitly uses this literal equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length zero reads no indices and yields the empty factor.",
+      "clause": "factor",
+      "conclusion": "The Lean occurrence predicate describes exactly the finite contiguous factors of u.",
+      "definitions": "List.ofFn reads u at positions i + j for j in Fin n. PalAntipal.IsFactor compares the resulting contiguous list to w.",
+      "dependencies": "PalAntipal.factor enumerates the finite interval using Nat, Fin and List.ofFn.",
+      "hypotheses": "u is infinite and indices and lengths are natural numbers.",
+      "nonvacuity": "Every finite block beginning at any index qualifies.",
+      "quantifiers": "One starting index i witnesses occurrence of a word w at length w.length.",
+      "scope_and_credit": "Ambrož et al. §2 p. 3 defines factor by concatenation with a prefix and suffix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word satisfies both symmetries. Nonempty antipalindromes have even length. Odd thresholds still permit a longer even factor.",
+      "clause": "two-factor-properties",
+      "conclusion": "The fixed point has infinitely many distinct factors of each of the two kinds.",
+      "definitions": "w.reverse tests the palindrome equality and w.reverse.map Bool.not tests the reverse-and-exchange equality. Over Bool there are finitely many distinct words of any bounded length.",
+      "dependencies": "Uses the fixed-point and factor predicates, List.reverse, List.map and Bool.not.",
+      "hypotheses": "Both factors belong to the same fixed point. They may have different lengths and positions.",
+      "nonvacuity": "In the alternating word, each odd-length factor is a palindrome and each even-length factor is an antipalindrome.",
+      "quantifiers": "There is one u. For every n there exists a palindromic factor of length ≥ n, and for every n there exists an antipalindromic factor of length ≥ n.",
+      "scope_and_credit": "Ambrož et al. §2 p. 3, §6 pp. 12–13 and §7(v) p. 15. The source gives Thue–Morse as its example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The domain includes erasing and nonprimitive morphisms, including the identity, and the witness may be eventually periodic.",
+      "clause": "effective-criterion",
+      "conclusion": "The classifier decides the existence of one fixed point with both properties in both directions.",
+      "definitions": "Mathlib Computable is total computability on the encoded input and output. The specification compares a true output to the existence predicate.",
+      "dependencies": "Uses Mathlib.Computability.Partrec and PalAntipal.HasFixedPoint.",
+      "hypotheses": "All finite image pairs are admitted. The property itself requires the infinite fixed point to exist under the original morphism.",
+      "nonvacuity": "The identity satisfies the existence predicate, and the letter exchange does not.",
+      "quantifiers": "There is one computable Boolean function whose specification holds for every pair of finite binary words.",
+      "scope_and_credit": "The original §7(v) asks which morphisms have the property. The bilingual publication states the computable-criterion interpretation explicitly.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "282b229d495d6ce68c062eed4a6234375065bc3d506314e07f0ea5151ec455cc",
+  "repository": "lean4human/L4H-20261208-235207-19ED-PalindromicAntipalindromicFixedPoints",
+  "reviewer_operation": "site-review-rDNyPqZ_FNDmfCW94P02jU4c1DUwRWkRgwEDBeWV1pQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four authors ask in §7(v) of arXiv:1812.00711v2 which morphisms admit fixed points with infinitely many palindromes and arbitrarily long antipalindromes. Section 2 defines fixed points by equality with the concatenated image and §6 supplies the two-letter reversal and exchange. The frozen manuscript states this binary scope and makes explicit the choice to ask for an effective characterization by a total computable criterion. The criterion quantifies over every pair of finite images and tests whether one fixed point of the original morphism has both unbounded factor families. Over a finite alphabet, infinitely many distinct palindromes are equivalent to unbounded palindrome length. The frozen Lean file at the production review commit agrees byte for byte with the published statement and independently compiles. The named follow-up establishes structural results for primitive morphisms with aperiodic fixed points and describes eventually periodic words with both factor properties.",
+  "source_digest": "65215bacae496d3f5eadbe05537672c1e33187222274bd5019eb56d960637545",
+  "target_id": "proposition"
+}
